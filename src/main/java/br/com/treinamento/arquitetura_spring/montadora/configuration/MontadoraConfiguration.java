@@ -4,13 +4,14 @@ import br.com.treinamento.arquitetura_spring.montadora.Motor;
 import br.com.treinamento.arquitetura_spring.montadora.TipoMotor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import br.com.treinamento.arquitetura_spring.montadora.Motor;
 import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.Scope;
 
 @Configuration
 public class MontadoraConfiguration {
 
     @Bean(name = "motorAspirado")
+    @Scope("singleton")
     @Primary
     public Motor motorAspirado() {
         var motor = new Motor();
@@ -23,6 +24,7 @@ public class MontadoraConfiguration {
     }
 
     @Bean(name = "motorEletrico")
+    @Scope("singleton")
     public Motor motorEletrico() {
         var motor = new Motor();
         motor.setCavalos(110);
@@ -34,6 +36,7 @@ public class MontadoraConfiguration {
     }
 
     @Bean(name = "motorTurbo")
+    @Scope("singleton")
     public Motor motorTurbo() {
         var motor = new Motor();
         motor.setCavalos(180);
